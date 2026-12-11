@@ -1,0 +1,46 @@
+# Project 1 — Automated Order-Refund Approval Workflow
+## Day 2: Business Case, Strategic Analysis & Initial Requirements
+
+## 1. Problem Statement & Goal
+- **Current State (AS-IS):**[Currently, FashionHub processes customer return and refund requests manually
+through email conversations and spreadsheets. Customer support agents manually verify order details,
+return eligibility and refund amounts before seeking approval from the finance team,
+resulting in delays, duplicate work and an average turnaround time of 5 business days]
+- **Future State (TO-BE):** [FashionHub wants to implement an automated refund approval workflow
+that validates customer requests against predefined business rules, automatically approves 
+eligible refunds and routes exceptional cases to the appropriate team.
+Customers and support agents will receive automated status notifications,
+reducing refund turnaround time to under 24 hours.]
+- **Success Metric:** [85% of eligible refunds approved within 24 hours]
+
+## 2. SWOT Analysis (For Automating Refund Approvals)
+- **Strengths (Internal):** [*Existing order and payment records can support automated validation.*Standard refund policies can be converted into system rules.]
+- **Weaknesses (Internal):** [*Existing manual processes lack standardisation.*Employees may lack experience with automated refund systems]
+- **Opportunities (External):** [*Faster refunds can improve customer satisfaction and loyalty.*Automation can support higher order volumes without proportionally increasing staffing.]
+- **Threats (External):** [*Fraudulent refund requests may exploit automated approval rules.*Third-party payment gateway failures or integration issues may delay refunds.]
+
+## 3. MOST Alignment
+- **Mission:** [Provide a seamless online shopping experience through reliable service, efficient order management and customer satisfaction.]
+- **Objective:** [Reduce average refund processing time from 5 business days to under 24 hours and achieve at least 85% eligible refund approvals within 24 hours]
+- **Strategy:** [Implement a rule-based automated refund approval system with an exception-handling workflow for requests that require manual review]
+- **Tactics:** [Configure refund eligibility rules, integrate order and payment information, create an agent dashboard, introduce automated email notifications and maintain an audit log.]
+
+## 4. Functional Requirements (FR)
+- FR-01	The system shall allow customers to submit return and refund requests using a valid order ID and selecting a return reason.
+- FR-02	The system shall retrieve order details, including purchase date, payment status, product details and order amount, using the submitted order ID.
+- FR-03	The system shall validate refund eligibility against predefined business rules, including the return window, product category and order status.
+- FR-04	The system shall automatically approve eligible refund requests that meet the configured approval conditions.
+- FR-05	The system shall route requests that fail automated eligibility checks or require additional verification to a manual review queue.
+- FR-06	The system shall calculate the refundable amount based on the original transaction and applicable refund policy.
+- FR-07	The system shall send automated email notifications to customers whenever the refund status changes.
+- FR-08	The system shall allow authorised support agents to view pending requests and approve or reject requests within their permissions.
+- FR-09	The system shall prevent duplicate refund processing for the same order item and return request.
+- FR-10	The system shall maintain a history of refund requests, decisions, timestamps and responsible users
+
+## 5. Non-Functional Requirements (NFR)
+- NFR-01	Performance	The system shall complete refund eligibility validation within 3 seconds for 95% of requests under the agreed normal load.
+- NFR-02	Security / Access	The system shall enforce role-based access so customers, support agents, finance approvers and administrators can access only their permitted functions.
+- NFR-03	Auditability	The system shall record every refund decision, status change, timestamp and user/system responsible for the action.
+- NFR-04	Availability	The system shall maintain at least 99.5% monthly availability, excluding scheduled maintenance.
+- NFR-05	Reliability	The system shall prevent duplicate refund transactions when requests are retried following a network or payment gateway failure.
+- NFR-06	Usability	A support agent shall be able to locate a refund request and view its current status using an order ID or refund request ID.
